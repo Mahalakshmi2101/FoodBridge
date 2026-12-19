@@ -54,3 +54,24 @@ Look for issues tagged `good first issue` to get started.
 ## 📄 License
 
 MIT License
+
+## 📡 API Endpoints
+
+### NGOs
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| POST | `/api/ngos` | Register an NGO/shelter with `totalResidents` and `mealsPerDay` |
+| GET | `/api/ngos` | List all NGOs |
+| GET | `/api/ngos/{id}` | Get one NGO with its daily meal requirement |
+| PUT | `/api/ngos/{id}` | Update NGO details and capacity |
+| GET | `/api/ngos/{id}/meal-tracking` | Meal tracking summary for an NGO |
+
+### Food Posts
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| POST | `/api/food-posts` | Create a food post and auto-match it to nearby NGOs |
+| GET | `/api/food-posts` | List all food posts |
+| GET | `/api/food-posts/{id}` | Get one food post with its allocations |
+| GET | `/api/food-posts/{id}/allocations` | List the NGO allocations for a post |
+
+**Matching rules:** each NGO needs `totalResidents * mealsPerDay` meals per day. When a food post is created, NGOs are ordered by Haversine distance from the pickup point. If the quantity is enough for the nearest NGO's daily requirement, the whole quantity goes to that NGO. If not, the quantity is split across nearby NGOs (default radius 25 km, set by `foodbridge.matching.max-radius-km`) in proportion to each NGO's daily requirement.

@@ -1,0 +1,12 @@
+spring.application.name=FoodBridge
+
+# Example configuration. Copy this file to application.properties and fill your DB credentials.
+spring.datasource.url=jdbc:mysql://localhost:3306/foodbridge?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+spring.datasource.username=root
+spring.datasource.password=your_password
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.open-in-view=false
+
+# Maximum distance (km) for NGOs that take part in a split match.
+foodbridge.matching.max-radius-km=25
